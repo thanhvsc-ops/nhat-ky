@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nhật ký</title>
+
+  <!-- Để cài app lên màn hình chính iPhone / máy tính -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Nhật ký">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#f7f4ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1b1b1d" media="(prefers-color-scheme: dark)">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== MÀN HÌNH KHÓA (chỉ hiện khi đã đặt mã PIN) ===== -->
+  <div id="khoa" class="man-khoa" hidden>
+    <div class="hop-khoa">
+      <h1>🔒 Nhật ký</h1>
+      <p>Nhập mã PIN để mở</p>
+      <input id="khoa-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" aria-label="Mã PIN">
+      <p id="khoa-loi" class="loi"></p>
+      <button id="khoa-mo" class="nut chinh">Mở</button>
+      <button id="khoa-quen" class="nut-chu">Quên mã PIN?</button>
+    </div>
+  </div>
+
+  <!-- ===== PHẦN CHÍNH CỦA APP ===== -->
+  <div id="app" hidden>
+
+    <!-- Chỉ hiện ở chế độ dùng thử -->
+    <div id="bang-dung-thu" class="bang-dung-thu" hidden>
+      🧪 <b>Chế độ dùng thử</b>: dữ liệu mẫu, tách riêng khỏi nhật ký thật.
+      <button id="tao-lai-mau" class="nut-chu">Tạo lại dữ liệu mẫu</button>
+      · <a href="index.html">Mở nhật ký thật</a>
+    </div>
+
+    <main>
+
+      <!-- Tab 1: Viết nhật ký -->
+      <section id="tab-viet" class="tab">
+        <div id="nhac-sao-luu" class="nhac" hidden>
+          <p id="nhac-chu"></p>
+          <button id="nhac-nut" class="nut">💾 Sao lưu ngay</button>
+        </div>
+
+        <h1>Viết nhật ký</h1>
+        <label class="tieu-de-o" for="ngay">Ngày</label>
+        <input type="date" id="ngay">
+        <p id="ngay-chu" class="phu"></p>
+
+        <div id="cac-o"><!-- Các ô viết được tạo tự động trong app.js --></div>
+
+        <div class="the">
+          <p class="tieu-de-o">Tâm trạng hôm nay</p>
+          <div id="tam-trang" class="tam-trang"></div>
+          <p id="tam-trang-chu" class="phu giua"></p>
+        </div>
+
+        <button id="nut-luu" class="nut chinh">Lưu</button>
+        <p id="trang-thai" class="phu giua"></p>
+      </section>
+
+      <!-- Tab 2: Ôn lại -->
+      <section id="tab-on" class="tab" hidden>
+        <h1>Ôn lại</h1>
+        <p id="on-ngay" class="phu"></p>
+        <p id="on-tom"></p>
+        <div id="on-khung"><!-- Các thẻ ôn được tạo tự động trong app.js --></div>
+      </section>
+
+      <!-- Tab 3: Xem lại các ngày đã viết + thống kê -->
+      <section id="tab-xem" class="tab" hidden>
+        <div class="phan-doan" role="group" aria-label="Chọn phần xem">
+          <button id="seg-ngay" aria-pressed="true">📅 Các ngày</button>
+          <button id="seg-tk" aria-pressed="false">📊 Thống kê</button>
+        </div>
+
+        <div id="ds-khung">
+          <h1>Các ngày đã viết</h1>
+          <p id="ds-dem" class="phu"></p>
+          <div id="ds-ngay"></div>
+        </div>
+
+        <div id="chi-tiet" hidden>
+          <button id="ct-quay-lai" class="nut-chu">← Quay lại danh sách</button>
+          <h1 id="ct-ngay"></h1>
+          <div id="ct-noi-dung"></div>
+          <button id="ct-sua" class="nut chinh">✏️ Sửa ngày này</button>
+          <button id="ct-xoa" class="nut nguy">🗑️ Xóa ngày này</button>
+        </div>
+
+        <div id="tk-khung" hidden><!-- Thống kê được tạo tự động trong app.js --></div>
+      </section>
+
+      <!-- Tab 4: Cài đặt -->
+      <section id="tab-caidat" class="tab" hidden>
+        <h1>Cài đặt</h1>
+
+        <div class="the">
+          <h2>💾 Sao lưu</h2>
+          <p id="lan-sao-luu" class="phu"></p>
+          <button id="xuat-json" class="nut chinh">Tải file sao lưu (.json)</button>
+          <p class="phu">Dùng file này để khôi phục, hoặc chuyển nhật ký sang thiết bị khác.</p>
+          <button id="xuat-txt" class="nut">Tải bản để đọc (.html)</button>
+          <p class="phu">Trình bày giống trong app. Bấm đúp để mở bằng trình duyệt; trên iPhone mở trong ứng dụng Tệp. Muốn có PDF thì chọn In → Lưu dưới dạng PDF.</p>
+          <button id="nhap-nut" class="nut">Nhập từ file sao lưu</button>
+          <input id="nhap-file" type="file" accept=".json,application/json" hidden>
+          <p class="phu">Ngày nào đã có trên máy thì giữ bản mới hơn. Không mất ngày nào.</p>
+        </div>
+
+        <div class="the">
+          <h2>🔒 Mã PIN</h2>
+          <p id="pin-trang-thai" class="phu"></p>
+          <label class="tieu-de-o" for="pin-moi">Mã PIN mới (4–6 chữ số)</label>
+          <input id="pin-moi" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off">
+          <label class="tieu-de-o" for="pin-lai">Nhập lại mã PIN</label>
+          <input id="pin-lai" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off">
+          <p id="pin-tb" class="phu"></p>
+          <button id="pin-dat" class="nut chinh">Đặt mã PIN</button>
+          <button id="khoa-ngay" class="nut">Khóa app ngay</button>
+          <button id="pin-tat" class="nut nguy">Tắt mã PIN</button>
+          <p class="phu">Mã PIN ngăn người khác mở app trên thiết bị của bạn. Nếu quên mã PIN, bạn phải xóa hết dữ liệu rồi nhập lại từ file sao lưu.</p>
+        </div>
+
+        <div class="the">
+          <h2>ℹ️ Dữ liệu của bạn</h2>
+          <p class="phu">Nhật ký chỉ lưu trong trình duyệt của thiết bị này, không gửi đi đâu. Mỗi thiết bị giữ một cuốn riêng. Muốn chuyển sang thiết bị khác thì dùng "Tải file sao lưu" rồi "Nhập từ file sao lưu".</p>
+          <p id="phien-ban" class="phu"></p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Thanh chuyển tab ở dưới cùng -->
+    <nav class="thanh-duoi">
+      <button data-tab="viet">✍️<span>Viết</span></button>
+      <button data-tab="on">🧠<span>Ôn lại</span><b id="huy-hieu-on" class="huy-hieu" hidden></b></button>
+      <button data-tab="xem">📖<span>Xem lại</span></button>
+      <button data-tab="caidat">⚙️<span>Cài đặt</span></button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

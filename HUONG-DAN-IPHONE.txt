@@ -1,0 +1,106 @@
+HƯỚNG DẪN ĐƯA NHẬT KÝ LÊN IPHONE
+==================================
+
+Mục tiêu: đưa phần mã của app lên GitHub Pages (miễn phí), rồi cài app
+lên màn hình chính iPhone. Nhật ký của bạn KHÔNG bị đưa lên mạng: nó chỉ
+nằm trong iPhone. Ai có đường link cũng chỉ thấy một app trống.
+
+Thời gian: khoảng 15–20 phút. Làm trên máy tính (bước A, B, C), rồi trên
+iPhone (bước D).
+
+Lưu ý: giao diện GitHub là tiếng Anh. Chữ trong ngoặc kép "..." là chữ bạn
+sẽ thấy trên màn hình.
+
+
+A. TẠO TÀI KHOẢN GITHUB (làm một lần)
+-------------------------------------
+1. Mở trình duyệt, vào: https://github.com/signup
+2. Nhập email, đặt mật khẩu, chọn tên người dùng (username).
+   Ghi nhớ username, ví dụ: thanhnguyen
+   (Đường link app sau này sẽ là https://USERNAME.github.io/nhat-ky/)
+3. Làm theo hướng dẫn xác minh email.
+
+
+B. TẠO KHO CHỨA VÀ TẢI FILE LÊN
+-------------------------------
+1. Đăng nhập GitHub. Bấm dấu "+" ở góc trên bên phải → "New repository".
+2. Ô "Repository name": gõ  nhat-ky
+3. Chọn "Public" (bắt buộc để dùng GitHub Pages miễn phí).
+   Chỉ mã của app là công khai, nhật ký của bạn không nằm ở đây.
+4. Bấm "Create repository".
+5. Trên trang vừa tạo, bấm chữ "uploading an existing file".
+6. Mở thư mục C:\Users\Admin\journal bằng File Explorer.
+   Chọn TẤT CẢ file và thư mục bên trong (Ctrl + A), rồi kéo thả vào
+   trang GitHub. Phải có đủ:
+       index.html, dung-thu.html, style.css, app.js, sw.js,
+       manifest.webmanifest, thư mục icons (3 ảnh bên trong)
+   (File HUONG-DAN-IPHONE.txt này có tải lên cũng không sao.)
+   ⚠ KHÔNG kéo file sao lưu nhật ký (nhatky-sao-luu-....json) vào đây!
+7. Chờ tải xong, kéo xuống bấm nút xanh "Commit changes".
+8. Kiểm tra: trong danh sách file phải thấy thư mục "icons".
+   Nếu thiếu, bấm "Add file" → "Upload files" và kéo riêng thư mục icons vào.
+
+
+C. BẬT GITHUB PAGES
+-------------------
+1. Trong kho nhat-ky, bấm "Settings" (thanh trên cùng, biểu tượng bánh răng).
+2. Cột bên trái, bấm "Pages".
+3. Mục "Build and deployment" → "Source": chọn "Deploy from a branch".
+4. Mục "Branch": chọn "main", ô bên cạnh chọn "/ (root)", bấm "Save".
+5. Chờ 1–2 phút, tải lại trang (F5). Khi thấy dòng
+   "Your site is live at https://USERNAME.github.io/nhat-ky/"
+   là xong. Bấm thử link đó trên máy tính để xem app đã chạy chưa.
+
+
+D. CÀI LÊN IPHONE
+-----------------
+1. Trên iPhone, mở Safari, gõ đường link:  https://USERNAME.github.io/nhat-ky/
+2. Bấm nút Chia sẻ (hình vuông có mũi tên đi lên, ở dưới màn hình).
+3. Kéo xuống, chọn "Thêm vào MH chính" (Add to Home Screen) → "Thêm".
+4. Trên màn hình chính sẽ có biểu tượng "Nhật ký" màu xanh.
+
+⚠ RẤT QUAN TRỌNG: từ giờ CHỈ mở app bằng biểu tượng trên màn hình chính.
+  Trên iPhone, dữ liệu trong biểu tượng và dữ liệu trong tab Safari là
+  HAI NƠI KHÁC NHAU. Viết ở đâu thì chỉ thấy ở đó.
+  Dùng qua biểu tượng cũng giúp iPhone không tự xóa dữ liệu.
+
+5. Thử không có mạng: bật Chế độ máy bay, mở app bằng biểu tượng. App vẫn
+   phải mở được và viết được bình thường.
+6. Vào ⚙️ Cài đặt → đặt mã PIN nếu muốn.
+
+
+E. SAO LƯU TRÊN IPHONE
+----------------------
+- Vào ⚙️ Cài đặt → "Tải file sao lưu (.json)" → bảng Chia sẻ hiện ra →
+  chọn "Lưu vào Tệp" (Save to Files) → chọn thư mục (ví dụ "Trên iPhone"
+  hoặc iCloud Drive) → "Lưu".
+- Để khôi phục: "Nhập từ file sao lưu" → chọn file đó trong ứng dụng Tệp.
+- App sẽ nhắc bạn mỗi khi đã 7 ngày chưa sao lưu.
+
+
+F. CHUYỂN NHẬT KÝ TỪ MÁY TÍNH SANG IPHONE (nếu muốn)
+----------------------------------------------------
+Những gì bạn viết khi mở file index.html trên máy tính KHÔNG tự sang iPhone.
+Muốn chuyển:
+1. Trên máy tính: ⚙️ Cài đặt → "Tải file sao lưu (.json)".
+2. Đưa file sang iPhone, ví dụ lưu vào iCloud Drive qua trang icloud.com,
+   hoặc tự gửi cho mình qua email. (Lưu ý: khi gửi qua email hay ứng dụng
+   chat, file đi qua máy chủ của dịch vụ đó.)
+3. Trên iPhone: lưu file vào ứng dụng Tệp, rồi trong app chọn
+   ⚙️ Cài đặt → "Nhập từ file sao lưu".
+Làm ngược lại để chuyển từ iPhone sang máy tính.
+
+
+G. DÙNG THỬ VỚI DỮ LIỆU MẪU
+---------------------------
+Mở https://USERNAME.github.io/nhat-ky/dung-thu.html (hoặc bấm đúp file
+dung-thu.html trên máy tính). App sẽ có sẵn dữ liệu mẫu của 45 ngày gần đây để bạn xem
+màn hình Ôn lại và Thống kê. Dữ liệu mẫu tách riêng, không lẫn vào nhật ký thật.
+
+
+H. KHI APP CÓ BẢN MỚI
+---------------------
+Khi tôi (Claude) sửa app, bạn chỉ cần vào kho nhat-ky trên GitHub →
+"Add file" → "Upload files" → kéo các file đã sửa vào → "Commit changes".
+File cùng tên sẽ được thay thế. Lần sau mở app khi có mạng, iPhone tự
+nhận bản mới. Nhật ký của bạn không bị ảnh hưởng.
